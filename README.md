@@ -6,7 +6,7 @@ A small Next.js admin table whose Edit and Delete buttons could not be reached o
 
 ![Before and after at 375px](docs/before-after-mobile.png)
 
-[Watch the 40 second recording](docs/demo-recording.mp4)
+[Watch the 40 second recording](docs/demo-recording.mp4) · Live demo: [before](https://react-table-mobile-fix-demo-notwlds-projects.vercel.app/before), [after](https://react-table-mobile-fix-demo-notwlds-projects.vercel.app/after)
 
 ## The problem
 
