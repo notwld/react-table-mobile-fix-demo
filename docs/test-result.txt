@@ -1,0 +1,66 @@
+Independent demonstration, synthetic data, not client work.
+Run on 31 December 2026, Chromium, 375 x 812 screen.
+
+=== AFTER (npm test): expected to pass ===
+> react-table-mobile-fix-demo@1.0.0 test
+> playwright test --project=after
+
+
+Running 1 test using 1 worker
+
+  ✓  1 [after] › tests/mobile-actions.spec.ts:5:5 › every row action can be reached on a 375px phone (1.7s)
+
+  1 passed (2.6s)
+
+=== BEFORE (npm run test:before): expected to fail, shows the test catches the bug ===
+> react-table-mobile-fix-demo@1.0.0 test:before
+> playwright test --project=before
+
+
+Running 1 test using 1 worker
+
+  ✘  1 [before] › tests/mobile-actions.spec.ts:5:5 › every row action can be reached on a 375px phone (511ms)
+
+
+  1) [before] › tests/mobile-actions.spec.ts:5:5 › every row action can be reached on a 375px phone 
+
+    Error: buttons outside the 375px screen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   "Edit Sara Khan",
+    +   "Delete Sara Khan",
+    +   "Edit Daniel Reyes",
+    +   "Delete Daniel Reyes",
+    +   "Edit Mina Okafor",
+    +   "Delete Mina Okafor",
+    +   "Edit Tom Becker",
+    +   "Delete Tom Becker",
+    +   "Edit Aisha Malik",
+    +   "Delete Aisha Malik",
+    +   "Edit Lucas Moreau",
+    +   "Delete Lucas Moreau",
+    +   "Edit Hana Suzuki",
+    +   "Delete Hana Suzuki",
+    +   "Edit Peter Novak",
+    +   "Delete Peter Novak",
+    + ]
+
+      18 |     }
+      19 |   }
+    > 20 |   expect(cutOff, "buttons outside the 375px screen").toEqual([]);
+         |                                                      ^
+      21 |
+      22 |   for (const [index, user] of users.entries()) {
+      23 |     for (const action of ["Edit", "Delete"]) {
+        at tests/mobile-actions.spec.ts:20:54
+
+    Error Context: test-results/mobile-actions-every-row-a-22e8c-be-reached-on-a-375px-phone-before/error-context.md
+
+  1 failed
+    [before] › tests/mobile-actions.spec.ts:5:5 › every row action can be reached on a 375px phone ─

@@ -1,0 +1,125 @@
+:root {
+  --ink: #17212b;
+  --muted: #566472;
+  --line: #d9e0e6;
+  --surface: #ffffff;
+  --ground: #f3f6f8;
+  --accent: #0b5c7a;
+  --danger: #a8201a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+a { color: var(--accent); }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.demo-label {
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+  background: #e3eef3;
+  font-size: 14px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.page-header h1, .home h1 { font-size: 26px; line-height: 1.2; }
+
+.switcher { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.switcher a { padding: 10px 16px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.switcher a[aria-current="page"] { background: var(--accent); color: #fff; }
+
+.home h1 { margin: 24px 0 8px; }
+.home p { max-width: 60ch; }
+.home-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.home-links a { padding: 12px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+
+.status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status-active { background: #dcefe3; color: #17552f; }
+.status-invited { background: #fbeecb; color: #6b4a00; }
+.status-suspended { background: #f8dedc; color: #86190f; }
+
+.message { min-height: 24px; margin-top: 16px; font-weight: 600; }
+.message:not(:empty) { position: sticky; bottom: 12px; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: #fff; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+thead th { background: #eaf0f3; color: var(--muted); font-size: 13px; }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+
+button {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.danger { border-color: var(--danger); color: var(--danger); }
+
+/* ---------- BEFORE: the bug ---------- */
+.before-wrap {
+  overflow: hidden; /* cuts off anything wider than the screen, with no scrollbar */
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.before-table { min-width: 920px; } /* never shrinks, even on a 375px phone */
+.before-actions { display: flex; gap: 8px; }
+.before-actions button { padding: 4px 10px; }
+
+/* ---------- AFTER: the fix ---------- */
+.after-table-wrap { display: none; }
+.cards { display: grid; gap: 12px; list-style: none; }
+.card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card h2 { font-size: 18px; line-height: 1.3; }
+.card-email { color: var(--muted); overflow-wrap: anywhere; }
+.card dl { display: flex; gap: 32px; margin: 12px 0 16px; }
+.card dt { color: var(--muted); font-size: 13px; }
+
+.after-actions { display: flex; gap: 8px; }
+.after-actions button { min-height: 44px; min-width: 44px; padding: 8px 14px; }
+.card .after-actions button { flex: 1; }
+
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .cards { display: none; }
+  .after-table-wrap {
+    display: block;
+    overflow-x: auto; /* safety net: scroll instead of cutting off */
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .after-table th, .after-table td { padding: 10px 8px; font-size: 14px; }
+}
